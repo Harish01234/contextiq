@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 76">
+<rect width="68" height="68" x="2" y="4" rx="19" fill="#FFFFFF"/>
+<path d="M25 16h17l10 10v26a4 4 0 0 1-4 4H25a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4Z" fill="none" stroke="#172554" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M42 16v11h10M28 36h17M28 44h10" fill="none" stroke="#0284C7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="46" cy="49" r="4.5" fill="#0F766E"/>
+<text x="84" y="48" font-family="Inter, ui-sans-serif, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="-1.2" fill="#172554">context<tspan fill="#0284C7">iq</tspan></text>
+</svg>
