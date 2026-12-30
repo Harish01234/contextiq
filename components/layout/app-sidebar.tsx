@@ -66,14 +66,14 @@ export function AppShell({
 }) {
   return (
     <TooltipProvider>
-      <SidebarProvider>
+      <SidebarProvider className="h-svh overflow-hidden">
         <AppSidebar
           label={label}
           items={items}
           user={user}
           recentChats={recentChats}
         />
-        <SidebarInset className="min-h-svh">
+        <SidebarInset className="h-svh min-h-0 overflow-hidden">
           <AppHeader />
           {children}
         </SidebarInset>

@@ -17,6 +17,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import { formatBytes, formatDate } from "@/lib/format"
 import { notifyError, notifySuccess } from "@/lib/notify"
 import { cn } from "@/lib/utils"
@@ -78,15 +83,22 @@ export function DocumentCard({ document }: { document: DocumentCardData }) {
           >
             Open
           </Link>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label={`Delete ${document.name}`}
-            onClick={() => setOpen(true)}
-          >
-            <Trash2Icon />
-          </Button>
+          <Tooltip>
+            <TooltipTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`Delete ${document.name}`}
+                  onClick={() => setOpen(true)}
+                />
+              }
+            >
+              <Trash2Icon />
+            </TooltipTrigger>
+            <TooltipContent>Delete document</TooltipContent>
+          </Tooltip>
         </CardFooter>
       </Card>
       <DeleteConfirmationDialog

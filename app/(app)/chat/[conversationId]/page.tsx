@@ -39,6 +39,7 @@ export default async function ChatPage({
           conversation.title?.trim() ||
           conversation.document?.name ||
           "Untitled chat",
+        documentId: conversation.document?.id ?? null,
         documentName: conversation.document?.name ?? null,
         documentReady: conversation.document?.status === "READY",
         messages: conversation.messages.map((message) => ({

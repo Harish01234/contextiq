@@ -40,7 +40,7 @@ export default async function DocumentDetailPage({
     document.status === "UPLOADED" || document.status === "PROCESSING"
 
   return (
-    <div className="flex flex-1 flex-col gap-6 px-4 py-6 sm:px-6">
+    <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 py-6 sm:px-6">
       <StatusRefresh active={processing} />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">

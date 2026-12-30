@@ -35,7 +35,7 @@ export default async function DashboardPage() {
   )
 
   return (
-    <div className="flex flex-1 flex-col gap-8 px-4 py-6 sm:px-6">
+    <div className="flex min-h-0 flex-1 flex-col gap-8 overflow-y-auto px-4 py-6 sm:px-6">
       <StatusRefresh active={processing} />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-xl">

@@ -20,7 +20,7 @@ export default async function SettingsPage() {
   const session = await requireSession()
 
   return (
-    <div className="flex flex-1 flex-col gap-6 px-4 py-6 sm:px-6">
+    <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 py-6 sm:px-6">
       <div>
         <h1 className="font-heading text-2xl font-semibold tracking-tight">
           Settings
@@ -34,14 +34,14 @@ export default async function SettingsPage() {
           <CardTitle>Profile</CardTitle>
           <CardDescription>Signed in to ContextIQ.</CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-3">
-          <div>
+        <CardContent className="grid gap-4">
+          <div className="grid gap-1">
             <p className="text-xs text-muted-foreground">Name</p>
-            <p className="text-sm">{session.user.name}</p>
+            <p className="text-sm font-medium">{session.user.name}</p>
           </div>
-          <div>
+          <div className="grid gap-1">
             <p className="text-xs text-muted-foreground">Email</p>
-            <p className="text-sm">{session.user.email}</p>
+            <p className="text-sm font-medium">{session.user.email}</p>
           </div>
         </CardContent>
       </Card>

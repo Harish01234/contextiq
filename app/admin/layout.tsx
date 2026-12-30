@@ -27,7 +27,7 @@ export default async function AdminLayout({
         role: "admin",
       }}
     >
-      {children}
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</div>
     </AppShell>
   )
 }

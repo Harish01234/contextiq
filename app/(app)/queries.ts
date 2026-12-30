@@ -1,7 +1,13 @@
 import { prisma } from "@/src/lib/prisma"
 
-export async function getUserDocuments(userId: string, search?: string) {
+export async function getUserDocuments(
+  userId: string,
+  search?: string,
+  status?: string,
+) {
   const query = search?.trim()
+  const allowed = ["UPLOADED", "PROCESSING", "READY", "FAILED"] as const
+  const nextStatus = allowed.find((value) => value === status)
 
   return prisma.document.findMany({
     where: {
@@ -9,6 +15,7 @@ export async function getUserDocuments(userId: string, search?: string) {
       ...(query
         ? { name: { contains: query, mode: "insensitive" as const } }
         : {}),
+      ...(nextStatus ? { status: nextStatus } : {}),
     },
     orderBy: { createdAt: "desc" },
   })
@@ -82,6 +89,7 @@ export async function getUserConversation(userId: string, conversationId: string
           select: {
             id: true,
             pageNumber: true,
+            documentId: true,
             document: { select: { name: true } },
           },
         })
@@ -90,17 +98,30 @@ export async function getUserConversation(userId: string, conversationId: string
 
   return {
     ...conversation,
-    messages: conversation.messages.map((message) => ({
-      ...message,
-      sources: message.sourceChunkIds
+    messages: conversation.messages.map((message) => {
+      const seen = new Set<string>()
+      const sources = message.sourceChunkIds
         .map((id) => chunkMap.get(id))
         .filter((chunk): chunk is NonNullable<typeof chunk> => Boolean(chunk))
-        .map((chunk) => ({
-          id: chunk.id,
-          pageNumber: chunk.pageNumber,
-          documentName: chunk.document.name,
-        })),
-    })),
+        .flatMap((chunk) => {
+          const key = `${chunk.documentId}:${chunk.pageNumber}`
+          if (seen.has(key)) return []
+          seen.add(key)
+          return [
+            {
+              id: chunk.id,
+              documentId: chunk.documentId,
+              pageNumber: chunk.pageNumber,
+              documentName: chunk.document.name,
+            },
+          ]
+        })
+
+      return {
+        ...message,
+        sources,
+      }
+    }),
   }
 }
 
