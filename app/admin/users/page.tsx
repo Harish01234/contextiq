@@ -16,7 +16,7 @@ export default async function AdminUsersPage() {
         <CardHeader>
           <CardTitle>People</CardTitle>
           <CardDescription>
-            Search, filter by Ask, Library, or Admin, change a role, or ban someone.
+            Search, filter by User or Admin, change a role, or ban someone.
           </CardDescription>
         </CardHeader>
         <CardContent>

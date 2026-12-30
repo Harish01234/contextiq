@@ -1,17 +1,14 @@
-export type AppRole = "learner" | "instructor" | "admin";
+export type AppRole = "user" | "admin";
 
 export function isAppRole(role: string | null | undefined): role is AppRole {
-  return role === "learner" || role === "instructor" || role === "admin";
+  return role === "user" || role === "admin";
 }
 
-export function dashboardPath(role: AppRole) {
-  if (role === "learner") return "/learner/dashboard";
-  if (role === "instructor") return "/instructor/dashboard";
-  return "/admin/dashboard";
+export function dashboardPath(_role?: AppRole) {
+  return "/dashboard";
 }
 
 export function roleLabel(role: AppRole) {
-  if (role === "learner") return "Ask";
-  if (role === "instructor") return "Library";
-  return "Admin";
+  if (role === "admin") return "Admin";
+  return "User";
 }

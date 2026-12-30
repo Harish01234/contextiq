@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-import { FileUp, Mail, MessageSquareText, UserRound } from "lucide-react";
+import { Mail, UserRound } from "lucide-react";
 
 import { GoogleMark } from "@/app/(auth)/google-mark";
 import { PasswordField } from "@/app/(auth)/password-field";
@@ -32,11 +32,9 @@ import {
 } from "@/components/ui/input-group";
 import { Spinner } from "@/components/ui/spinner";
 import { authClient } from "@/lib/auth-client";
-import { dashboardPath, type AppRole } from "@/lib/auth-role";
 
 export function SignUpForm() {
   const router = useRouter();
-  const [role, setRole] = React.useState<AppRole>("learner");
   const [error, setError] = React.useState<string | null>(null);
   const [pending, setPending] = React.useState<"email" | "google" | null>(null);
 
@@ -49,14 +47,12 @@ export function SignUpForm() {
     const name = String(form.get("name") ?? "");
     const email = String(form.get("email") ?? "");
     const password = String(form.get("password") ?? "");
-    const picked = role === "instructor" ? "instructor" : "learner";
 
     const result = await authClient.signUp.email({
       name,
       email,
       password,
-      role: picked,
-    } as Parameters<typeof authClient.signUp.email>[0]);
+    });
 
     if (result.error) {
       setError(result.error.message ?? "Could not create the account.");
@@ -64,7 +60,7 @@ export function SignUpForm() {
       return;
     }
 
-    router.push(dashboardPath(picked));
+    router.push("/dashboard");
     router.refresh();
   }
 
@@ -74,8 +70,8 @@ export function SignUpForm() {
 
     const result = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/sign-up",
-      newUserCallbackURL: "/sign-up",
+      callbackURL: "/dashboard",
+      newUserCallbackURL: "/dashboard",
     });
 
     if (result.error) {
@@ -95,41 +91,6 @@ export function SignUpForm() {
       <CardContent>
         <form onSubmit={onSubmit}>
           <FieldGroup>
-            <Field>
-              <FieldLabel>I want to</FieldLabel>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <Button
-                  type="button"
-                  variant={role === "learner" ? "default" : "outline"}
-                  className="h-auto w-full justify-start gap-3 px-3 py-3 whitespace-normal"
-                  aria-pressed={role === "learner"}
-                  onClick={() => setRole("learner")}
-                >
-                  <MessageSquareText />
-                  <span className="flex flex-col items-start">
-                    <span>Ask</span>
-                    <span className="text-xs font-normal opacity-80">
-                      Chat with documents
-                    </span>
-                  </span>
-                </Button>
-                <Button
-                  type="button"
-                  variant={role === "instructor" ? "default" : "outline"}
-                  className="h-auto w-full justify-start gap-3 px-3 py-3 whitespace-normal"
-                  aria-pressed={role === "instructor"}
-                  onClick={() => setRole("instructor")}
-                >
-                  <FileUp />
-                  <span className="flex flex-col items-start">
-                    <span>Library</span>
-                    <span className="text-xs font-normal opacity-80">
-                      Upload PDFs
-                    </span>
-                  </span>
-                </Button>
-              </div>
-            </Field>
             <Field>
               <FieldLabel htmlFor="name">Name</FieldLabel>
               <InputGroup className="h-10">

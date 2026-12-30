@@ -8,6 +8,11 @@ datasource db {
   provider = "postgresql"
 }
 
+enum Role {
+  user
+  admin
+}
+
 model User {
   id            String    @id
   name          String
@@ -18,8 +23,10 @@ model User {
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
   accounts      Account[]
+  documents     Document[]
+  conversations Conversation[]
 
-  role       String?
+  role       Role      @default(user)
   banned     Boolean?  @default(false)
   banReason  String?
   banExpires DateTime?
@@ -76,4 +83,114 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+enum DocumentStatus {
+  UPLOADED
+  PROCESSING
+  READY
+  FAILED
+}
+
+enum JobStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+}
+
+model Document {
+  id          String         @id @default(cuid())
+  userId      String
+  name        String
+  storageKey  String         @unique
+  mimeType    String         @default("application/pdf")
+  size        Int
+  totalPages  Int?
+  status      DocumentStatus @default(UPLOADED)
+  error       String?
+
+  chunks      DocumentChunk[]
+  jobs        ProcessingJob[]
+  conversations Conversation[]
+
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, status])
+}
+
+model DocumentChunk {
+  id          String                       @id @default(cuid())
+  documentId  String
+  chunkIndex  Int
+  pageNumber  Int
+  content     String
+  embedding   Unsupported("vector")?
+
+  document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+
+  @@unique([documentId, chunkIndex])
+  @@index([documentId, pageNumber])
+}
+
+model ProcessingJob {
+  id          String    @id @default(cuid())
+  documentId  String
+  status      JobStatus @default(PENDING)
+  currentStep String?
+  error       String?
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  document    Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([documentId])
+  @@index([status])
+}
+
+model Conversation {
+  id          String    @id @default(cuid())
+  userId      String
+  documentId  String?
+  title       String?
+
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  document    Document? @relation(fields: [documentId], references: [id], onDelete: SetNull)
+  messages    Message[]
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([userId])
+  @@index([documentId])
+}
+
+model Message {
+  id              String        @id @default(cuid())
+  conversationId  String
+  role            MessageRole
+  content         String
+
+  // Optional references to retrieved source chunks.
+  sourceChunkIds  String[]      @default([])
+
+  conversation    Conversation  @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  createdAt       DateTime      @default(now())
+
+  @@index([conversationId, createdAt])
 }

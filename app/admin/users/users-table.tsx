@@ -32,12 +32,11 @@ import {
   type StatusFilter,
 } from "./actions";
 
-const roles: AppRole[] = ["learner", "instructor", "admin"];
+const roles: AppRole[] = ["user", "admin"];
 const roleItems = roles.map((role) => ({ value: role, label: roleLabel(role) }));
 const roleFilterItems = [
   { value: "all", label: "All roles" },
   ...roleItems,
-  { value: "none", label: "No role" },
 ];
 const statusFilterItems = [
   { value: "all", label: "All" },
@@ -334,11 +333,7 @@ function RoleControl({
   onRole: (userId: string, role: AppRole) => void;
 }) {
   if (user.id === currentUserId) {
-    return user.role ? (
-      <Badge variant="secondary">{roleLabel(user.role)}</Badge>
-    ) : (
-      <Badge variant="outline">No role</Badge>
-    );
+    return <Badge variant="secondary">{roleLabel(user.role)}</Badge>;
   }
 
   return (
@@ -346,7 +341,7 @@ function RoleControl({
       items={roleItems}
       value={user.role}
       onValueChange={(value) => {
-        if (value === "learner" || value === "instructor" || value === "admin") {
+        if (value === "user" || value === "admin") {
           onRole(user.id, value);
         }
       }}

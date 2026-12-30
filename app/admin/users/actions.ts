@@ -10,14 +10,14 @@ import { isAppRole, type AppRole } from "@/lib/auth-role";
 
 const pageSize = 10;
 
-export type RoleFilter = "all" | AppRole | "none";
+export type RoleFilter = "all" | AppRole;
 export type StatusFilter = "all" | "active" | "banned";
 
 export type AdminUser = {
   id: string;
   name: string;
   email: string;
-  role: AppRole | null;
+  role: AppRole;
   banned: boolean;
 };
 
@@ -44,18 +44,13 @@ function toAdminUser(user: ListedUser): AdminUser {
     id: user.id,
     name: user.name,
     email: user.email,
-    role: isAppRole(user.role) ? user.role : null,
+    role: isAppRole(user.role) ? user.role : "user",
     banned: Boolean(user.banned),
   };
 }
 
 function roleFilter(value: string | undefined): RoleFilter {
-  if (
-    value === "learner" ||
-    value === "instructor" ||
-    value === "admin" ||
-    value === "none"
-  ) {
+  if (value === "user" || value === "admin") {
     return value;
   }
 
@@ -97,9 +92,7 @@ export async function listUsers(input?: {
     });
   }
 
-  if (role === "none") {
-    filters.push({ OR: [{ role: null }, { role: "" }] });
-  } else if (role !== "all") {
+  if (role !== "all") {
     filters.push({ role });
   }
 
@@ -152,7 +145,7 @@ export async function setUserRole(userId: string, role: AppRole) {
   }
 
   if (!isAppRole(role)) {
-    return { error: "Pick Ask, Library, or Admin." };
+    return { error: "Pick User or Admin." };
   }
 
   try {

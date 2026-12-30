@@ -2,8 +2,9 @@ import { AppShell, type AppNavItem } from "@/components/layout/app-sidebar"
 import { requireRole } from "@/lib/auth-redirect"
 
 const items: AppNavItem[] = [
-  { title: "Dashboard", href: "/admin/dashboard" },
-  { title: "People", href: "/admin/users" },
+  { title: "Dashboard", href: "/dashboard", icon: "dashboard" },
+  { title: "People", href: "/admin/users", icon: "people" },
+  { title: "Admin", href: "/admin/dashboard", icon: "admin" },
 ]
 
 export const instant = false

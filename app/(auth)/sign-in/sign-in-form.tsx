@@ -31,7 +31,6 @@ import {
 } from "@/components/ui/input-group";
 import { Spinner } from "@/components/ui/spinner";
 import { authClient } from "@/lib/auth-client";
-import { dashboardPath, isAppRole } from "@/lib/auth-role";
 
 export function SignInForm() {
   const router = useRouter();
@@ -58,12 +57,7 @@ export function SignInForm() {
       return;
     }
 
-    const role =
-      result.data?.user && "role" in result.data.user
-        ? String(result.data.user.role ?? "")
-        : "";
-
-    router.push(isAppRole(role) ? dashboardPath(role) : "/sign-up");
+    router.push("/dashboard");
     router.refresh();
   }
 
@@ -73,7 +67,7 @@ export function SignInForm() {
 
     const result = await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/sign-up",
+      callbackURL: "/dashboard",
     });
 
     if (result.error) {

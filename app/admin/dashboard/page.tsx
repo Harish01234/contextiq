@@ -4,7 +4,7 @@ export default function AdminDashboardPage() {
   return (
     <WorkspaceEmpty
       title="Admin workspace"
-      description="Manage people and keep ContextIQ running. User roles still map to Ask, Library, and Admin."
+      description="Manage people and keep ContextIQ running. Accounts are either User or Admin."
     />
   )
 }

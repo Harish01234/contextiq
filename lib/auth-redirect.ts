@@ -10,17 +10,22 @@ export async function getAuthSession() {
   });
 }
 
-export async function requireRole(expected: AppRole) {
+export async function requireSession() {
   const session = await getAuthSession();
 
   if (!session) {
     redirect("/sign-in");
   }
 
+  return session;
+}
+
+export async function requireRole(expected: AppRole) {
+  const session = await requireSession();
   const role = session.user.role;
 
   if (!isAppRole(role)) {
-    redirect("/sign-up");
+    redirect("/dashboard");
   }
 
   if (role !== expected) {

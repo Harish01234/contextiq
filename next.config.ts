@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
+import { withWorkflow } from "workflow/next";
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["pg", "@prisma/adapter-pg", "@prisma/client"],
   experimental: {
     agentFeedback: true,
+    serverActions: {
+      bodySizeLimit: "20mb",
+    },
   },
   cacheComponents: true,
   partialPrefetching: true,
@@ -17,4 +21,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withWorkflow(nextConfig);
